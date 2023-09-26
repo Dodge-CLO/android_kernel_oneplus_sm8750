@@ -3395,6 +3395,9 @@ static inline struct slab *alloc_slab_page(gfp_t flags, int node,
 	if (page_is_pfmemalloc(page))
 		slab_set_pfmemalloc(slab);
 
+	if (likely(allow_spin))
+		trace_android_vh_slab_folio_alloced(order, flags);
+
 	return slab;
 }
 
