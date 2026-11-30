@@ -844,6 +844,11 @@ struct task_struct {
 	unsigned int			flags;
 	unsigned int			ptrace;
 
+#ifdef CONFIG_PENGUIN_STOCK_VIEW
+	unsigned int			penguin_stock_view_uid;
+	unsigned int			penguin_stock_view_flags;
+#endif
+
 #ifdef CONFIG_MEM_ALLOC_PROFILING
 	struct alloc_tag		*alloc_tag;
 #endif

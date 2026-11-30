@@ -12,6 +12,7 @@
 #include <linux/mman.h>
 #include <linux/reboot.h>
 #include <linux/prctl.h>
+#include <linux/penguin_stock_view.h>
 #include <linux/highuid.h>
 #include <linux/fs.h>
 #include <linux/kmod.h>
@@ -2499,6 +2500,10 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
 
 	error = 0;
 	switch (option) {
+#ifdef CONFIG_PENGUIN_STOCK_VIEW
+	case PR_PENGUIN_STOCK_VIEW:
+		return penguin_stock_view_prctl(arg2, arg3, arg4, arg5);
+#endif
 	case PR_SET_PDEATHSIG:
 		if (!valid_signal(arg2)) {
 			error = -EINVAL;

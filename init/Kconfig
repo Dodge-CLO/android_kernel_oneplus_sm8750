@@ -2068,6 +2068,16 @@ config TRACEPOINTS
 
 source "kernel/Kconfig.kexec"
 
+config PENGUIN_STOCK_VIEW
+	bool "Experimental Penguin app-scoped mount view"
+	depends on PROC_FS && NAMESPACES && MULTIUSER
+	default n
+	help
+	  Allow a privileged, single-threaded launcher to prepare a full-UID
+	  mount-record view and mark explicit mounts in its own mount namespace.
+	  Only matching application readers omit those mounts from proc mount
+	  records. This does not provide a complete stock identity or attestation.
+
 endmenu		# General setup
 
 source "arch/Kconfig"
