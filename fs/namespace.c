@@ -982,14 +982,14 @@ int penguin_stock_view_mark_mount(unsigned int descriptor)
 	struct mount *target;
 	int result = -EINVAL;
 
-	if (!opened.file)
+	if (fd_empty(opened))
 		return -EBADF;
-	if (!(opened.file->f_mode & FMODE_PATH))
+	if (!(fd_file(opened)->f_mode & FMODE_PATH))
 		goto out;
-	target = real_mount(opened.file->f_path.mnt);
+	target = real_mount(fd_file(opened)->f_path.mnt);
 	down_read(&namespace_sem);
 	if (check_mnt(target) &&
-	    opened.file->f_path.dentry == target->mnt.mnt_root) {
+	    fd_file(opened)->f_path.dentry == target->mnt.mnt_root) {
 		WRITE_ONCE(target->penguin_stock_view_hidden, true);
 		result = 0;
 	}
