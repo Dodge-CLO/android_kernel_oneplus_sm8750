@@ -2057,6 +2057,10 @@ config GUEST_PERF_EVENTS
 	bool
 	depends on HAVE_PERF_EVENTS
 
+config PERF_GUEST_MEDIATED_PMU
+	bool
+	depends on GUEST_PERF_EVENTS
+
 config PERF_USE_VMALLOC
 	bool
 	help
@@ -2196,6 +2200,8 @@ config PENGUIN_STOCK_VIEW
 	  mount-record view and mark explicit mounts in its own mount namespace.
 	  Only matching application readers omit those mounts from proc mount
 	  records. This does not provide a complete stock identity or attestation.
+
+source "kernel/liveupdate/Kconfig"
 
 endmenu		# General setup
 

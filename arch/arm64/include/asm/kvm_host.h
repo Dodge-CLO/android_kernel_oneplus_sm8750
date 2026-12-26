@@ -262,7 +262,6 @@ struct kvm_s2_mmu {
 };
 
 struct kvm_arch_memory_slot {
-	u64 pkvm_pf_count;
 };
 
 /**
@@ -286,7 +285,6 @@ struct kvm_pinned_page {
 	};
 	struct page		*_page;
 	struct file		*file;
-	struct kvm_memory_slot	*slot;
 	u64			pfn;
 	u64			ipa;
 	u64			__subtree_last;
@@ -1897,6 +1895,7 @@ static inline bool kvm_arch_has_irq_bypass(void)
 	return true;
 }
 
+void kvm_idregs_enforce_dependencies(struct kvm *kvm);
 void compute_fgu(struct kvm *kvm, enum fgt_group_id fgt);
 void get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg, u64 *res0, u64 *res1);
 void check_feature_map(void);
