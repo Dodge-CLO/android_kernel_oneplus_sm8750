@@ -11,6 +11,7 @@
 struct lruvec;
 struct scan_control;
 
+struct mem_cgroup;
 struct mem_cgroup_reclaim_cookie;
 
 DECLARE_RESTRICTED_HOOK(android_rvh_set_balance_anon_file_reclaim,
@@ -83,6 +84,9 @@ DECLARE_HOOK(android_vh_mglru_skip_min_seq_balance,
 DECLARE_HOOK(android_vh_tune_swappiness,
 	TP_PROTO(int *swappiness),
 	TP_ARGS(swappiness));
+DECLARE_HOOK(android_vh_tune_swappiness_memcg,
+	TP_PROTO(int *swappiness, struct mem_cgroup *memcg),
+	TP_ARGS(swappiness, memcg));
 DECLARE_HOOK(android_vh_async_psi_bypass,
 	TP_PROTO(bool *bypass),
 	TP_ARGS(bypass));

@@ -227,6 +227,7 @@
   __traceiter_android_vh_tcp_rtt_estimator
   __traceiter_android_vh_throttle_direct_reclaim_bypass
   __traceiter_android_vh_try_to_unmap_one
+  __traceiter_android_vh_tune_swappiness_memcg
   __traceiter_android_vh_udp_enqueue_schedule_skb
   __traceiter_android_vh_update_percpu_swap_cluster_bypass
   __traceiter_android_vh_uprobes_uprobe_write
@@ -382,6 +383,7 @@
   __tracepoint_android_vh_tcp_rtt_estimator
   __tracepoint_android_vh_throttle_direct_reclaim_bypass
   __tracepoint_android_vh_try_to_unmap_one
+  __tracepoint_android_vh_tune_swappiness_memcg
   __tracepoint_android_vh_udp_enqueue_schedule_skb
   __tracepoint_android_vh_update_percpu_swap_cluster_bypass
   __tracepoint_android_vh_uprobes_uprobe_write

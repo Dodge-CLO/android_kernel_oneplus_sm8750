@@ -217,9 +217,15 @@ int vm_swappiness = 60;
 
 static int sc_swappiness(struct scan_control *sc, struct mem_cgroup *memcg)
 {
+	int swappiness;
+
 	if (sc->proactive && sc->proactive_swappiness)
 		return *sc->proactive_swappiness;
-	return mem_cgroup_swappiness(memcg);
+
+	swappiness = mem_cgroup_swappiness(memcg);
+	trace_android_vh_tune_swappiness_memcg(&swappiness, memcg);
+
+	return swappiness;
 }
 
 #ifdef CONFIG_MEMCG

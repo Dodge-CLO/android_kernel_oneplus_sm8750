@@ -377538,6 +377538,13 @@ function {
   parameter_id: 0x1c898f28
 }
 function {
+  id: 0x9be58cbd
+  return_type_id: 0x6720d32f
+  parameter_id: 0x18bd6530
+  parameter_id: 0x13580d6c
+  parameter_id: 0x1d5bae2a
+}
+function {
   id: 0x9be5a92d
   return_type_id: 0x6720d32f
   parameter_id: 0x18bd6530
@@ -390476,6 +390483,12 @@ function {
   parameter_id: 0x4585663f
 }
 function {
+  id: 0xf8062852
+  return_type_id: 0x6d7f5ff6
+  parameter_id: 0x18a2fb63
+  parameter_id: 0x22b36393
+}
+function {
   id: 0xf806feb1
   return_type_id: 0x6d7f5ff6
   parameter_id: 0x1e9745d3
@@ -402664,6 +402677,15 @@ elf_symbol {
   full_name: "__traceiter_android_vh_tune_swappiness"
 }
 elf_symbol {
+  id: 0xb08da839
+  name: "__traceiter_android_vh_tune_swappiness_memcg"
+  is_defined: true
+  symbol_type: FUNCTION
+  crc: 0x3de299f7
+  type_id: 0x9be58cbd
+  full_name: "__traceiter_android_vh_tune_swappiness_memcg"
+}
+elf_symbol {
   id: 0xaa213206
   name: "__traceiter_android_vh_uclamp_validate"
   is_defined: true
@@ -411113,6 +411135,15 @@ elf_symbol {
   crc: 0x57962c48
   type_id: 0x18ccbd2c
   full_name: "__tracepoint_android_vh_tune_swappiness"
+}
+elf_symbol {
+  id: 0xfbd35f3b
+  name: "__tracepoint_android_vh_tune_swappiness_memcg"
+  is_defined: true
+  symbol_type: OBJECT
+  crc: 0x57962c48
+  type_id: 0x18ccbd2c
+  full_name: "__tracepoint_android_vh_tune_swappiness_memcg"
 }
 elf_symbol {
   id: 0xf09ef4d0
@@ -435293,6 +435324,15 @@ elf_symbol {
   namespace: "ANDROID_GKI_VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver"
   type_id: 0x10f8a095
   full_name: "generic_fillattr"
+}
+elf_symbol {
+  id: 0x38ddcc0b
+  name: "generic_handle_demux_domain_irq"
+  is_defined: true
+  symbol_type: FUNCTION
+  crc: 0x6b91a124
+  type_id: 0xf8062852
+  full_name: "generic_handle_demux_domain_irq"
 }
 elf_symbol {
   id: 0x2f7205ee
@@ -483786,6 +483826,7 @@ interface {
   symbol_id: 0x351ae4d8
   symbol_id: 0x39155e73
   symbol_id: 0x3947ecb4
+  symbol_id: 0xb08da839
   symbol_id: 0xaa213206
   symbol_id: 0xd184256d
   symbol_id: 0x14ef37c5
@@ -484725,6 +484766,7 @@ interface {
   symbol_id: 0xfa2b4906
   symbol_id: 0x49b955bd
   symbol_id: 0xfe6b6962
+  symbol_id: 0xfbd35f3b
   symbol_id: 0xf09ef4d0
   symbol_id: 0xb66d855b
   symbol_id: 0x84f2b553
@@ -487406,6 +487448,7 @@ interface {
   symbol_id: 0x1cc439f5
   symbol_id: 0xf45a31b6
   symbol_id: 0x3812bb22
+  symbol_id: 0x38ddcc0b
   symbol_id: 0x2f7205ee
   symbol_id: 0xb6802638
   symbol_id: 0x7d577f86
