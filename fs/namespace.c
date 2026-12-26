@@ -11,6 +11,7 @@
 #include <linux/syscalls.h>
 #include <linux/export.h>
 #include <linux/capability.h>
+#include <linux/penguin_stock_view.h>
 #include <linux/mnt_namespace.h>
 #include <linux/user_namespace.h>
 #include <linux/namei.h>
@@ -1022,6 +1023,31 @@ static void touch_mnt_namespace(struct mnt_namespace *ns)
 	}
 }
 
+#ifdef CONFIG_PENGUIN_STOCK_VIEW
+int penguin_stock_view_mark_mount(unsigned int descriptor)
+{
+	struct fd opened = fdget_raw(descriptor);
+	struct mount *target;
+	int result = -EINVAL;
+
+	if (fd_empty(opened))
+		return -EBADF;
+	if (!(fd_file(opened)->f_mode & FMODE_PATH))
+		goto out;
+	target = real_mount(fd_file(opened)->f_path.mnt);
+	down_read(&namespace_sem);
+	if (check_mnt(target) &&
+	    fd_file(opened)->f_path.dentry == target->mnt.mnt_root) {
+		WRITE_ONCE(target->penguin_stock_view_hidden, true);
+		result = 0;
+	}
+	up_read(&namespace_sem);
+out:
+	fdput(opened);
+	return result;
+}
+#endif
+
 /*
  * vfsmount lock must be held for write
  */
@@ -1338,6 +1364,10 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
 
 	mnt->mnt.mnt_flags = READ_ONCE(old->mnt.mnt_flags) &
 			     ~MNT_INTERNAL_FLAGS;
+#ifdef CONFIG_PENGUIN_STOCK_VIEW
+	mnt->penguin_stock_view_hidden =
+		READ_ONCE(old->penguin_stock_view_hidden);
+#endif
 	mnt->mnt_t_flags = old->mnt_t_flags & T_UNBINDABLE;
 
 	if (flag & (CL_SLAVE | CL_PRIVATE))
@@ -5934,6 +5964,12 @@ static int do_statmount(struct kstatmount *s, u64 mnt_id, u64 mnt_ns_id,
 			return -ENOENT;
 	}
 
+#ifdef CONFIG_PENGUIN_STOCK_VIEW
+	if (penguin_stock_view_active() &&
+	    READ_ONCE(real_mount(s->mnt)->penguin_stock_view_hidden))
+		return -ENOENT;
+#endif
+
 	if (ns) {
 		err = grab_requested_root(ns, &s->root);
 		if (err)
@@ -6230,6 +6266,11 @@ static ssize_t do_listmount(struct klistmount *kls, bool reverse)
 		orig.mnt = lookup_mnt_in_ns(mnt_parent_id, ns);
 		if (!orig.mnt)
 			return -ENOENT;
+#ifdef CONFIG_PENGUIN_STOCK_VIEW
+		if (penguin_stock_view_active() &&
+		    READ_ONCE(real_mount(orig.mnt)->penguin_stock_view_hidden))
+			return -ENOENT;
+#endif
 		orig.dentry = orig.mnt->mnt_root;
 	}
 
@@ -6260,6 +6301,10 @@ static ssize_t do_listmount(struct klistmount *kls, bool reverse)
 	}
 
 	for (ret = 0, r = first; r && nr_mnt_ids; r = listmnt_next(r, reverse)) {
+#ifdef CONFIG_PENGUIN_STOCK_VIEW
+		if (penguin_stock_view_active() && READ_ONCE(r->penguin_stock_view_hidden))
+			continue;
+#endif
 		if (r->mnt_id_unique == mnt_parent_id)
 			continue;
 		if (!is_path_reachable(r, r->mnt.mnt_root, &orig))

@@ -72,6 +72,9 @@ struct mount {
 					/* except that LSB of pprev is stolen */
 #define WRITE_HOLD 1			/* ... for use by mnt_hold_writers() */
 	const char *mnt_devname;	/* Name of device e.g. /dev/dsk/hda1 */
+#ifdef CONFIG_PENGUIN_STOCK_VIEW
+	bool penguin_stock_view_hidden;
+#endif
 	struct list_head mnt_list;
 	struct list_head mnt_expire;	/* link in fs-specific expiry list */
 	struct list_head mnt_share;	/* circular list of shared mounts */
