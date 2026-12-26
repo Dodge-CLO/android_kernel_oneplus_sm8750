@@ -4041,3 +4041,6 @@
   __tracepoint_android_vh_usb_dev_resume
   __tracepoint_android_vh_xhci_suspend
   __tracepoint_android_vh_xhci_resume
+
+# required by the sun vendor modules
+  mhp_get_pluggable_range
