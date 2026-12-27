@@ -422,7 +422,15 @@ static int amba_pm_runtime_resume(struct device *dev)
 }
 #endif /* CONFIG_PM */
 
+/*
+ * Without system sleep callbacks on the bus, the PM core may set a runtime
+ * suspended device to active during system resume without calling
+ * amba_pm_runtime_resume(), and the next runtime suspend then drops clock
+ * references that were never taken.
+ */
 static const struct dev_pm_ops amba_pm = {
+	.suspend = pm_sleep_ptr(pm_generic_suspend),
+	.resume = pm_sleep_ptr(pm_generic_resume),
 	SET_RUNTIME_PM_OPS(
 		amba_pm_runtime_suspend,
 		amba_pm_runtime_resume,
