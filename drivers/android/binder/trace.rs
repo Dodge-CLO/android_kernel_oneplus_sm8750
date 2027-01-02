@@ -13,6 +13,10 @@ use kernel::task::Task;
 use kernel::tracepoint::declare_trace;
 
 declare_trace! {
+    #[cfg(CONFIG_ANDROID_VENDOR_HOOKS)]
+    unsafe fn android_vh_rust_binder_set_priority(tr: rust_binder_transaction, t: *mut task_struct);
+    #[cfg(CONFIG_ANDROID_VENDOR_HOOKS)]
+    unsafe fn android_vh_rust_binder_restore_priority(task: *mut task_struct);
     unsafe fn binder_ioctl(cmd: c_uint, arg: c_ulong);
     unsafe fn binder_ioctl_done(ret: c_int);
     unsafe fn binder_read_done(ret: c_int);
@@ -29,6 +33,20 @@ declare_trace! {
 #[inline]
 fn raw_transaction(t: &Transaction) -> rust_binder_transaction {
     ptr::from_ref(t).cast_mut().cast()
+}
+
+#[cfg(CONFIG_ANDROID_VENDOR_HOOKS)]
+#[inline]
+pub(crate) fn vh_set_priority(t: &Transaction, task: &Task) {
+    // SAFETY: The pointers to `t` and `task` are valid.
+    unsafe { android_vh_rust_binder_set_priority(raw_transaction(t), task.as_ptr()) }
+}
+
+#[cfg(CONFIG_ANDROID_VENDOR_HOOKS)]
+#[inline]
+pub(crate) fn vh_restore_priority(task: &Task) {
+    // SAFETY: The pointer to `task` is valid.
+    unsafe { android_vh_rust_binder_restore_priority(task.as_ptr()) }
 }
 
 #[inline]

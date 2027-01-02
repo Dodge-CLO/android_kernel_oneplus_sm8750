@@ -790,9 +790,13 @@ impl Thread {
 
     pub(crate) fn set_priority(&self, desired: &BinderPriority, _t: &Transaction) {
         self.do_set_priority(desired, true);
+        #[cfg(CONFIG_ANDROID_VENDOR_HOOKS)]
+        crate::trace::vh_set_priority(_t, &self.task);
     }
 
     pub(crate) fn restore_priority(&self, desired: &BinderPriority) {
+        #[cfg(CONFIG_ANDROID_VENDOR_HOOKS)]
+        crate::trace::vh_restore_priority(&self.task);
         self.do_set_priority(desired, false);
     }
 
