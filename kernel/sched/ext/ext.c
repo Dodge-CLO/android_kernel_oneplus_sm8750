@@ -949,7 +949,11 @@ static enum scx_enable_state scx_enable_state(void)
 
 static enum scx_enable_state scx_set_enable_state(enum scx_enable_state to)
 {
-	return atomic_xchg(&scx_enable_state_var, to);
+	enum scx_enable_state old = atomic_xchg(&scx_enable_state_var, to);
+
+	if (old != to)
+		trace_android_vh_scx_ops_enable_state(to);
+	return old;
 }
 
 static bool scx_tryset_enable_state(enum scx_enable_state to,
@@ -957,7 +961,10 @@ static bool scx_tryset_enable_state(enum scx_enable_state to,
 {
 	int from_v = from;
 
-	return atomic_try_cmpxchg(&scx_enable_state_var, &from_v, to);
+	if (!atomic_try_cmpxchg(&scx_enable_state_var, &from_v, to))
+		return false;
+	trace_android_vh_scx_ops_enable_state(to);
+	return true;
 }
 
 /**
