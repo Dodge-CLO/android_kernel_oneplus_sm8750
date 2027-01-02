@@ -231,4 +231,11 @@ DEFINE_LOCK_GUARD_1(task_lock, struct task_struct, task_lock(_T->lock), task_unl
 DECLARE_LOCK_GUARD_1_ATTRS(task_lock, __acquires(&_T->alloc_lock), __releases(&(*(struct task_struct **)_T)->alloc_lock))
 #define class_task_lock_constructor(_T) WITH_LOCK_GUARD_1_ATTRS(task_lock, _T)
 
+#ifdef CONFIG_ANDROID_VENDOR_OEM_DATA
+static inline void *android_task_vendor_data(struct task_struct *p)
+{
+	return p->android_vendor_data2;
+}
+#endif
+
 #endif /* _LINUX_SCHED_TASK_H */
