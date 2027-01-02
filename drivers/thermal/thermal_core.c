@@ -21,12 +21,13 @@
 #include <linux/of.h>
 #include <linux/suspend.h>
 
+#include <trace/hooks/thermal.h>
+
 #define CREATE_TRACE_POINTS
 #include "thermal_trace.h"
 
 #include "thermal_core.h"
 #include "thermal_hwmon.h"
-#include <trace/hooks/thermal.h>
 
 static DEFINE_IDA(thermal_tz_ida);
 static DEFINE_IDA(thermal_cdev_ida);
@@ -1300,7 +1301,6 @@ static void thermal_zone_device_check(struct work_struct *work)
 static void thermal_zone_device_init(struct thermal_zone_device *tz)
 {
 	struct thermal_trip_desc *td, *next;
-	int irq_wakeable = 0;
 
 	INIT_DELAYED_WORK(&tz->poll_queue, thermal_zone_device_check);
 
@@ -1348,6 +1348,7 @@ static int thermal_zone_init_governor(struct thermal_zone_device *tz)
 static void thermal_zone_init_complete(struct thermal_zone_device *tz)
 {
 	struct thermal_cooling_device *cdev;
+	int irq_wakeable = 0;
 
 	guard(mutex)(&thermal_list_lock);
 
