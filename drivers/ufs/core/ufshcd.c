@@ -2420,8 +2420,8 @@ static inline void ufshcd_send_command(struct ufs_hba *hba,
 		lrbp->issue_time_stamp_local_clock = local_clock();
 		lrbp->compl_time_stamp = ktime_set(0, 0);
 		lrbp->compl_time_stamp_local_clock = 0;
-		trace_android_vh_ufs_send_command(hba, cmd);
 	}
+	trace_android_vh_ufs_send_command(hba, cmd);
 	if (ufshcd_is_scsi_cmd(cmd)) {
 		ufshcd_add_command_trace(hba, cmd, UFS_CMD_SEND);
 		ufshcd_clk_scaling_start_busy(hba);
