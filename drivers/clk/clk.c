@@ -25,6 +25,7 @@
 #include <linux/string.h>
 #include <linux/stringhash.h>
 
+#include "../base/base.h"
 #include "clk.h"
 
 static DEFINE_SPINLOCK(enable_lock);
