@@ -370,6 +370,9 @@ static inline long bio_flags_to_user_flags(struct bio *bio)
 	u64 out = 0;
 	typeof(bio->bi_opf) opf = bio->bi_opf & ~REQ_OP_MASK;
 
+	/* Only says how the bio was allocated, of no use to userspace. */
+	opf &= ~REQ_ALLOC_CACHE;
+
 	if (opf & REQ_FAILFAST_DEV) {
 		opf &= ~REQ_FAILFAST_DEV;
 		out |= DM_USER_REQ_MAP_FLAG_FAILFAST_DEV;
