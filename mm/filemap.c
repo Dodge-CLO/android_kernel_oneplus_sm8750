@@ -3631,6 +3631,8 @@ retry_find:
 		}
 	}
 
+	trace_android_vh_filemap_fault_pre_folio_locked(folio);
+
 	if (!lock_folio_maybe_drop_mmap(vmf, folio, &fpin))
 		goto out_retry;
 
@@ -4011,6 +4013,7 @@ vm_fault_t filemap_map_pages(struct vm_fault *vmf,
 		}
 
 		folio_unlock(folio);
+		trace_android_vh_filemap_folio_mapped(folio);
 	} while ((folio = next_uptodate_folio(&xas, mapping, end_pgoff)) != NULL);
 	add_mm_counter(vma->vm_mm, folio_type, rss);
 	pte_unmap_unlock(vmf->pte, vmf->ptl);
