@@ -40,6 +40,7 @@
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/pagemap.h>
+#undef CREATE_TRACE_POINTS
 #include <trace/hooks/mm.h>
 
 struct cpu_fbatches {
@@ -481,15 +482,15 @@ void folio_add_lru(struct folio *folio)
 	 */
 	if (lru_gen_enabled() && !folio_test_unevictable(folio) &&
 	    lru_gen_in_fault() && !(current->flags & PF_MEMALLOC)) {
-		if (folio_test_workingset(folio)) {
-			bool bypass = false;
+		bool bypass = false;
 
-			trace_android_vh_folio_add_lru_folio_activate(folio, &bypass);
-			if (!bypass)
-				folio_set_active(folio);
-		} else if (!folio_test_referenced(folio)) {
+		trace_android_vh_folio_add_lru_folio_activate(folio, &bypass);
+		if (bypass)
+			;
+		else if (folio_test_workingset(folio))
+			folio_set_active(folio);
+		else if (!folio_test_referenced(folio))
 			folio_mark_accessed(folio);
-		}
 	}
 
 	folio_batch_add_and_move(folio, lru_add);

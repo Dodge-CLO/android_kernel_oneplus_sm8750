@@ -5116,6 +5116,7 @@ retry:
 	if (!compact_first) {
 		page = __alloc_pages_direct_reclaim(gfp_mask, order, alloc_flags,
 							ac, &did_some_progress);
+		pages_reclaimed += did_some_progress;
 		if (page)
 			goto got_pg;
 	}
