@@ -692,9 +692,13 @@ static void noinstr el0_gcs(struct pt_regs *regs, unsigned long esr)
 
 static void noinstr el0_inv(struct pt_regs *regs, unsigned long esr)
 {
+	bool handled = false;
+
 	arm64_enter_from_user_mode(regs);
 	local_daif_restore(DAIF_PROCCTX);
-	bad_el0_sync(regs, 0, esr);
+	trace_android_rvh_el0_impdef_exception(regs, esr, &handled);
+	if (!handled)
+		bad_el0_sync(regs, 0, esr);
 	arm64_exit_to_user_mode(regs);
 }
 

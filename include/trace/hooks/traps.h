@@ -22,6 +22,10 @@ DECLARE_RESTRICTED_HOOK(android_rvh_do_el1_fpac,
 	TP_PROTO(struct pt_regs *regs, unsigned long esr),
 	TP_ARGS(regs, esr), 1);
 
+DECLARE_RESTRICTED_HOOK(android_rvh_el0_impdef_exception,
+	TP_PROTO(struct pt_regs *regs, unsigned long esr, bool *handled),
+	TP_ARGS(regs, esr, handled), 1);
+
 DECLARE_RESTRICTED_HOOK(android_rvh_panic_unhandled,
 	TP_PROTO(struct pt_regs *regs, const char *vector, unsigned long esr),
 	TP_ARGS(regs, vector, esr), 1);
