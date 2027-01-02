@@ -281,18 +281,6 @@ EXPORT_SYMBOL_GPL(cpu_logical_map);
 
 #define ANDROID_TASK_STRUCT_VENDOR_SIZE_MAX 512
 
-static u8 android_init_task_vendor_data_pad[ANDROID_TASK_STRUCT_VENDOR_SIZE_MAX]
-	__aligned(L1_CACHE_BYTES);
-
-void *android_task_vendor_data(struct task_struct *p)
-{
-	if (p == &init_task)
-		return android_init_task_vendor_data_pad;
-
-	return p + 1;
-}
-EXPORT_SYMBOL_GPL(android_task_vendor_data);
-
 static int __init android_task_struct_size_setup(char *str)
 {
 	u64 size;
